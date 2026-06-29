@@ -1,0 +1,13 @@
+{
+  "is_main": true,
+  "import": [
+    {
+      "path": "Hhsqoo/moon-collections/src/indexmap",
+      "alias": "indexmap"
+    },
+    {
+      "path": "Hhsqoo/moon-collections/src/bitset",
+      "alias": "bitset"
+    }
+  ]
+}
