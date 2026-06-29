@@ -15,7 +15,7 @@ pub fn BitSet::with_capacity(cap : Int) -> BitSet {
 }
 
 /// Ensures the bitset can hold up to `bit_index`.
-fn ensure_capacity(self : BitSet, bit_index : Int) -> Unit {
+fn BitSet::ensure_capacity(self : BitSet, bit_index : Int) -> Unit {
   let required_size = (bit_index + 32) / 32
   if required_size > self.data.length() {
     let new_data = Array::make(required_size, 0)
@@ -27,19 +27,19 @@ fn ensure_capacity(self : BitSet, bit_index : Int) -> Unit {
 }
 
 /// Sets the bit at `index` to true.
-pub fn set(self : BitSet, index : Int) -> Unit {
+pub fn BitSet::set(self : BitSet, index : Int) -> Unit {
   self.ensure_capacity(index)
   let array_index = index / 32
   let bit_offset = index % 32
-  self.data[array_index] = self.data[array_index].lor(1.lsl(bit_offset))
+  self.data[array_index] = self.data[array_index] | (1 << bit_offset)
 }
 
 /// Gets the value of the bit at `index`.
-pub fn get(self : BitSet, index : Int) -> Bool {
+pub fn BitSet::get(self : BitSet, index : Int) -> Bool {
   let array_index = index / 32
   if array_index >= self.data.length() {
     return false
   }
   let bit_offset = index % 32
-  self.data[array_index].land(1.lsl(bit_offset)) != 0
+  (self.data[array_index] & (1 << bit_offset)) != 0
 }
