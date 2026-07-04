@@ -1,0 +1,8 @@
+import {
+  "Hhsqoo/moon-collections/src/indexmap",
+  "Hhsqoo/moon-collections/src/bitset",
+}
+
+options(
+  is_main: true,
+)

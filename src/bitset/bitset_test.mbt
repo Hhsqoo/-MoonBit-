@@ -1,45 +1,96 @@
+///|
 test "bitset_basic" {
   let bs = BitSet::new()
-  assert_eq!(bs.get(0), false)
+  @test.assert_eq(bs.get(0), false)
   bs.set(0)
-  assert_eq!(bs.get(0), true)
-  assert_eq!(bs.get(1), false)
-  
+  @test.assert_eq(bs.get(0), true)
+  @test.assert_eq(bs.get(1), false)
+
   bs.set(100)
-  assert_eq!(bs.get(100), true)
-  assert_eq!(bs.get(99), false)
-  
+  @test.assert_eq(bs.get(100), true)
+  @test.assert_eq(bs.get(99), false)
+
   bs.clear(0)
-  assert_eq!(bs.get(0), false)
-  
+  @test.assert_eq(bs.get(0), false)
+
   bs.flip(50)
-  assert_eq!(bs.get(50), true)
+  @test.assert_eq(bs.get(50), true)
   bs.flip(50)
-  assert_eq!(bs.get(50), false)
+  @test.assert_eq(bs.get(50), false)
 }
 
+///|
 test "bitset_union_intersection" {
   let b1 = BitSet::new()
   let b2 = BitSet::new()
-  
+
   b1.set(10)
   b1.set(20)
-  
+
   b2.set(20)
   b2.set(30)
-  
+
   b1.union(b2)
-  assert_eq!(b1.get(10), true)
-  assert_eq!(b1.get(20), true)
-  assert_eq!(b1.get(30), true)
-  assert_eq!(b1.get(40), false)
-  
+  @test.assert_eq(b1.get(10), true)
+  @test.assert_eq(b1.get(20), true)
+  @test.assert_eq(b1.get(30), true)
+  @test.assert_eq(b1.get(40), false)
+
   let b3 = BitSet::new()
   b3.set(20)
   b3.set(40)
-  
+
   b1.intersection(b3)
-  assert_eq!(b1.get(10), false)
-  assert_eq!(b1.get(20), true)
-  assert_eq!(b1.get(30), false)
+  @test.assert_eq(b1.get(10), false)
+  @test.assert_eq(b1.get(20), true)
+  @test.assert_eq(b1.get(30), false)
 }
+
+///|
+test "bitset_extended_ops" {
+  let b1 = BitSet::new()
+  let b2 = BitSet::new()
+
+  b1.set(10)
+  b1.set(20)
+
+  b2.set(20)
+  b2.set(30)
+
+  // Count
+  @test.assert_eq(b1.count(), 2)
+
+  // Difference
+  b1.difference(b2)
+  @test.assert_eq(b1.contains(10), true)
+  @test.assert_eq(b1.contains(20), false)
+  @test.assert_eq(b1.count(), 1)
+
+  // Symmetric Difference
+  let b3 = BitSet::new()
+  b3.set(10)
+  b3.set(20)
+  let b4 = BitSet::new()
+  b4.set(20)
+  b4.set(30)
+  b3.symmetric_difference(b4)
+  @test.assert_eq(b3.contains(10), true)
+  @test.assert_eq(b3.contains(20), false)
+  @test.assert_eq(b3.contains(30), true)
+  @test.assert_eq(b3.count(), 2)
+
+  // Iter
+  let items = b3.iter().to_array()
+  @test.assert_eq(items, [10, 30])
+
+  // Eq
+  let b5 = BitSet::new()
+  b5.set(10)
+  b5.set(30)
+  @test.assert_eq(b3, b5)
+
+  // ToJson
+  let json = b3.to_json()
+  @test.assert_eq(json.stringify(), "[10,30]")
+}
+

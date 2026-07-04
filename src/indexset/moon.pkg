@@ -1,0 +1,7 @@
+options(
+  is_main: false,
+)
+
+import "test" {
+  "moonbitlang/core/test"
+}
