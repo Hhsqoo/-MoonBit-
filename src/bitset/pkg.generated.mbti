@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/bitset"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BitSet {
+  mut data : Array[Int]
+} derive(@debug.Debug)
+pub fn BitSet::clear(Self, Int) -> Unit
+pub fn BitSet::contains(Self, Int) -> Bool
+pub fn BitSet::count(Self) -> Int
+pub fn BitSet::difference(Self, Self) -> Unit
+pub fn BitSet::flip(Self, Int) -> Unit
+pub fn BitSet::get(Self, Int) -> Bool
+pub fn BitSet::intersection(Self, Self) -> Unit
+pub fn BitSet::is_empty(Self) -> Bool
+pub fn BitSet::iter(Self) -> Iter[Int]
+pub fn BitSet::new() -> Self
+pub fn BitSet::set(Self, Int) -> Unit
+pub fn BitSet::symmetric_difference(Self, Self) -> Unit
+pub fn BitSet::union(Self, Self) -> Unit
+pub fn BitSet::with_capacity(Int) -> Self
+pub impl Eq for BitSet
+pub impl ToJson for BitSet
+
+// Type aliases
+
+// Traits
+

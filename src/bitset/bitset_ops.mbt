@@ -217,7 +217,7 @@ pub fn BitSet::iter(self : BitSet) -> Iter[Int] {
 }
 
 ///|
-pub impl Eq for BitSet with equal(self : BitSet, other : BitSet) -> Bool {
+pub impl Eq for BitSet with fn equal(self : BitSet, other : BitSet) -> Bool {
   let len1 = self.data.length()
   let len2 = other.data.length()
   let max_len = if len1 > len2 { len1 } else { len2 }
@@ -231,8 +231,8 @@ pub impl Eq for BitSet with equal(self : BitSet, other : BitSet) -> Bool {
   true
 }
 
-
-pub impl ToJson for BitSet with to_json(self : BitSet) -> Json {
+///|
+pub impl ToJson for BitSet with fn to_json(self : BitSet) -> Json {
   let arr = []
   let size = self.data.length() * 32
   for i in 0..<size {
@@ -242,4 +242,3 @@ pub impl ToJson for BitSet with to_json(self : BitSet) -> Json {
   }
   Json::array(arr)
 }
-

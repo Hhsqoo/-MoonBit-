@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/priority_queue"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PriorityQueue[T] {
+  data : Array[T]
+  compare : (T, T) -> Int
+} derive(@debug.Debug)
+pub fn[T] PriorityQueue::clear(Self[T]) -> Unit
+pub fn[T] PriorityQueue::is_empty(Self[T]) -> Bool
+pub fn[T] PriorityQueue::iter(Self[T]) -> Iter[T]
+pub fn[T] PriorityQueue::length(Self[T]) -> Int
+pub fn[T] PriorityQueue::new((T, T) -> Int) -> Self[T]
+pub fn[T : Compare] PriorityQueue::new_comparable() -> Self[T]
+pub fn[T] PriorityQueue::peek(Self[T]) -> T?
+pub fn[T] PriorityQueue::pop(Self[T]) -> T?
+pub fn[T] PriorityQueue::push(Self[T], T) -> Unit
+
+// Type aliases
+
+// Traits
+

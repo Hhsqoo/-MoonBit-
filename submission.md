@@ -15,7 +15,11 @@
 
 ## 4. 拟实现的核心功能
 - **BitSet (位图)**: 基于 `Array[Int]` 的底层结构实现了动态扩容。支持 `set`, `get`, `clear`, `flip` 基础操作，以及高性能的 `union` (并集) 和 `intersection` (交集) 操作，相比于常规布尔数组可节省 32 倍内存。
-- **IndexMap (有序哈希表)**: 内部巧妙融合了密集数组 (`entries`) 与稀疏映射 (`map`)，实现了 $O(1)$ 时间复杂度的增删改查。更重要的是，它允许开发者以 $O(1)$ 速度严格按照元素的插入顺序进行正向或逆向遍历。
+- **IndexMap (有序哈希表)**: 内部巧妙融合了密集数组 (`entries`) 与稀疏映射 (`map`)，实现了 $O(1)$ 时间复杂度的增删改查。允许以 $O(1)$ 速度严格按照插入顺序进行遍历。
+- **IndexSet (有序集合)**: 基于 `IndexMap` 衍生的高性能有序集合，自动去重且保留元素的插入次序。
+- **LruCache (LRU 缓存)**: 采用双向链表和哈希表结合的经典结构，实现 $O(1)$ 时间复杂度的最近最少使用淘汰算法。
+- **PriorityQueue (优先队列)**: 基于二叉堆构建，支持自定义比较函数，满足各种最大堆、最小堆的高效操作。
+- **SortedMap / SortedSet (有序映射与有序集合)**: 基于自平衡二叉搜索树（AVL 树）实现，保证在 $O(\log N)$ 时间复杂度内进行查找、插入与删除，并始终维持 Key 的有序排列。
 
 ## 5. 是否为原创项目、移植项目或参考已有开源项目
 本项目为**移植项目**。
@@ -26,9 +30,9 @@
 - **许可证**: 原项目采用 Apache-2.0 / MIT 双重许可证。
 
 ## 7. GitHub 仓库链接
-**GitHub Link**: (待填写您的 GitHub 仓库地址)
-*(注：仓库包含超过 10 个精心拆分的有效 Commits，从底层数据结构构建到完善的单元测试，真实呈现了完整的开发演进过程。)*
+**GitHub Link**: [https://github.com/Hhsqoo/moon-collections](https://github.com/Hhsqoo/moon-collections)
+*(注：仓库包含多个精心拆分的有效 Commits，从底层数据结构构建到完善的单元测试，真实呈现了完整的开发演进过程。)*
 
 ## 8. Gitlink 仓库链接
-**Gitlink Link**: (待填写您的 Gitlink 仓库地址)
+**Gitlink Link**: [https://gitlink.org.cn/Hsoop/moon-collections](https://gitlink.org.cn/Hsoop/moon-collections)
 *(与上述 GitHub 仓库完全同步)*

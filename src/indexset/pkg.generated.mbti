@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/indexset"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IndexSet[T] {
+  elements : Array[T]
+  map : Map[T, Int]
+} derive(@debug.Debug)
+pub fn[T] IndexSet::clear(Self[T]) -> Unit
+pub fn[T : Hash + Eq] IndexSet::contains(Self[T], T) -> Bool
+pub fn[T : Hash + Eq] IndexSet::difference(Self[T], Self[T]) -> Unit
+pub fn[T] IndexSet::each(Self[T], (T) -> Unit) -> Unit
+pub fn[T : Hash + Eq] IndexSet::from_iter(Iter[T]) -> Self[T]
+pub fn[T : Hash + Eq] IndexSet::insert(Self[T], T) -> Bool
+pub fn[T : Hash + Eq] IndexSet::intersection(Self[T], Self[T]) -> Unit
+pub fn[T] IndexSet::is_empty(Self[T]) -> Bool
+pub fn[T] IndexSet::iter(Self[T]) -> Iter[T]
+pub fn[T] IndexSet::new() -> Self[T]
+#deprecated
+pub fn[T : Hash + Eq] IndexSet::remove(Self[T], T) -> Bool
+pub fn[T : Hash + Eq] IndexSet::shift_remove(Self[T], T) -> Bool
+pub fn[T] IndexSet::size(Self[T]) -> Int
+pub fn[T : Hash + Eq] IndexSet::swap_remove(Self[T], T) -> Bool
+pub fn[T : Hash + Eq] IndexSet::symmetric_difference(Self[T], Self[T]) -> Unit
+pub fn[T : Hash + Eq] IndexSet::union(Self[T], Self[T]) -> Unit
+pub impl[T : Hash + Eq] Eq for IndexSet[T]
+pub impl[T : ToJson] ToJson for IndexSet[T]
+
+// Type aliases
+
+// Traits
+

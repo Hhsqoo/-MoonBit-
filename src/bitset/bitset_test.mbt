@@ -93,4 +93,3 @@ test "bitset_extended_ops" {
   let json = b3.to_json()
   @test.assert_eq(json.stringify(), "[10,30]")
 }
-

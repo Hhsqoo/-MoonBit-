@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/sorted_map"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type Node[K, V] derive(@debug.Debug)
+
+pub struct SortedMap[K, V] {
+  mut root : Node[K, V]?
+  mut size : Int
+  compare : (K, K) -> Int
+} derive(@debug.Debug)
+pub fn[K, V] SortedMap::clear(Self[K, V]) -> Unit
+pub fn[K, V] SortedMap::contains_key(Self[K, V], K) -> Bool
+pub fn[K, V] SortedMap::get(Self[K, V], K) -> V?
+pub fn[K, V] SortedMap::is_empty(Self[K, V]) -> Bool
+pub fn[K, V] SortedMap::iter(Self[K, V]) -> Iter[(K, V)]
+pub fn[K, V] SortedMap::length(Self[K, V]) -> Int
+pub fn[K, V] SortedMap::new((K, K) -> Int) -> Self[K, V]
+pub fn[K : Compare, V] SortedMap::new_comparable() -> Self[K, V]
+pub fn[K, V] SortedMap::remove(Self[K, V], K) -> V?
+pub fn[K, V] SortedMap::set(Self[K, V], K, V) -> Unit
+
+// Type aliases
+
+// Traits
+

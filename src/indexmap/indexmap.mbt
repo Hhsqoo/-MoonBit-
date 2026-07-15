@@ -11,7 +11,6 @@ pub struct IndexMap[K, V] {
   map : Map[K, Int]
 } derive(Debug)
 
-
 ///|
 /// Creates a new, empty `IndexMap`.
 ///
@@ -285,9 +284,9 @@ pub fn[K : Hash + Eq, V] IndexMap::get_or_init(
 }
 
 ///|
-pub impl[K : Hash + Eq, V : Eq] Eq for IndexMap[K, V] with equal(
+pub impl[K : Hash + Eq, V : Eq] Eq for IndexMap[K, V] with fn equal(
   self : IndexMap[K, V],
-  other : IndexMap[K, V]
+  other : IndexMap[K, V],
 ) -> Bool {
   if self.size() != other.size() {
     return false
@@ -302,9 +301,9 @@ pub impl[K : Hash + Eq, V : Eq] Eq for IndexMap[K, V] with equal(
   true
 }
 
-
-pub impl[K : Show, V : ToJson] ToJson for IndexMap[K, V] with to_json(
-  self : IndexMap[K, V]
+///|
+pub impl[K : Show, V : ToJson] ToJson for IndexMap[K, V] with fn to_json(
+  self : IndexMap[K, V],
 ) -> Json {
   let map = Map::default()
   for i in 0..<self.entries.length() {
@@ -313,4 +312,3 @@ pub impl[K : Show, V : ToJson] ToJson for IndexMap[K, V] with to_json(
   }
   Json::object(map)
 }
-

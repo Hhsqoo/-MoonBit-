@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/lru_cache"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LruCache[K, V] {
+  capacity : Int
+  map : Map[K, Node[K, V]]
+  mut head : Node[K, V]?
+  mut tail : Node[K, V]?
+} derive(@debug.Debug)
+pub fn[K, V] LruCache::clear(Self[K, V]) -> Unit
+pub fn[K : Hash + Eq, V] LruCache::get(Self[K, V], K) -> V?
+pub fn[K, V] LruCache::is_empty(Self[K, V]) -> Bool
+pub fn[K, V] LruCache::iter(Self[K, V]) -> Iter[(K, V)]
+pub fn[K, V] LruCache::length(Self[K, V]) -> Int
+pub fn[K, V] LruCache::new(Int) -> Self[K, V]
+pub fn[K : Hash + Eq, V] LruCache::remove(Self[K, V], K) -> V?
+pub fn[K : Hash + Eq, V] LruCache::set(Self[K, V], K, V) -> Unit
+
+type Node[K, V] derive(@debug.Debug)
+
+// Type aliases
+
+// Traits
+

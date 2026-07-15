@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/sorted_set"
+
+import {
+  "Hhsqoo/moon-collections/src/sorted_map",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SortedSet[T] {
+  map : @sorted_map.SortedMap[T, Unit]
+} derive(@debug.Debug)
+pub fn[T] SortedSet::clear(Self[T]) -> Unit
+pub fn[T] SortedSet::contains(Self[T], T) -> Bool
+pub fn[T] SortedSet::insert(Self[T], T) -> Bool
+pub fn[T] SortedSet::is_empty(Self[T]) -> Bool
+pub fn[T] SortedSet::iter(Self[T]) -> Iter[T]
+pub fn[T] SortedSet::new((T, T) -> Int) -> Self[T]
+pub fn[T : Compare] SortedSet::new_comparable() -> Self[T]
+pub fn[T] SortedSet::remove(Self[T], T) -> Bool
+pub fn[T] SortedSet::size(Self[T]) -> Int
+
+// Type aliases
+
+// Traits
+

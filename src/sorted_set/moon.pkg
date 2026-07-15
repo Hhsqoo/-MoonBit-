@@ -1,0 +1,7 @@
+import {
+  "Hhsqoo/moon-collections/src/sorted_map",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

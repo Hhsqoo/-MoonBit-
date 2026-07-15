@@ -4,7 +4,6 @@ pub struct BitSet {
   mut data : Array[Int]
 } derive(Debug)
 
-
 ///|
 /// Creates a new, empty BitSet.
 ///

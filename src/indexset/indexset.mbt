@@ -1,10 +1,9 @@
 ///|
 /// An `IndexSet` is a hash set that preserves the insertion order of its elements.
 pub struct IndexSet[T] {
-  elements: Array[T]
-  map: Map[T, Int]
+  elements : Array[T]
+  map : Map[T, Int]
 } derive(Debug)
-
 
 ///|
 /// Creates a new, empty `IndexSet`.
@@ -74,7 +73,10 @@ pub fn[T : Hash + Eq] IndexSet::contains(self : IndexSet[T], value : T) -> Bool 
 ///   debug_inspect(set.iter().to_array(), content="[\"b\"]")
 /// }
 /// ```
-pub fn[T : Hash + Eq] IndexSet::shift_remove(self : IndexSet[T], value : T) -> Bool {
+pub fn[T : Hash + Eq] IndexSet::shift_remove(
+  self : IndexSet[T],
+  value : T,
+) -> Bool {
   match self.map.get(value) {
     Some(index) => {
       self.map.remove(value)
@@ -104,7 +106,10 @@ pub fn[T : Hash + Eq] IndexSet::shift_remove(self : IndexSet[T], value : T) -> B
 ///   debug_inspect(set.iter().to_array(), content="[\"c\", \"b\"]")
 /// }
 /// ```
-pub fn[T : Hash + Eq] IndexSet::swap_remove(self : IndexSet[T], value : T) -> Bool {
+pub fn[T : Hash + Eq] IndexSet::swap_remove(
+  self : IndexSet[T],
+  value : T,
+) -> Bool {
   match self.map.get(value) {
     Some(index) => {
       self.map.remove(value)
@@ -199,33 +204,43 @@ pub fn[T : Hash + Eq] IndexSet::from_iter(iter : Iter[T]) -> IndexSet[T] {
 
 ///|
 /// Performs a union operation (in-place), inserting all elements from another set.
-pub fn[T : Hash + Eq] IndexSet::union(self : IndexSet[T], other : IndexSet[T]) -> Unit {
+pub fn[T : Hash + Eq] IndexSet::union(
+  self : IndexSet[T],
+  other : IndexSet[T],
+) -> Unit {
   other.iter().each(fn(x) { let _ = self.insert(x) })
 }
 
 ///|
 /// Performs an intersection operation (in-place), keeping only elements present in both sets.
-pub fn[T : Hash + Eq] IndexSet::intersection(self : IndexSet[T], other : IndexSet[T]) -> Unit {
+pub fn[T : Hash + Eq] IndexSet::intersection(
+  self : IndexSet[T],
+  other : IndexSet[T],
+) -> Unit {
   let common = []
-  self.each(fn(x) {
-    if other.contains(x) {
-      common.push(x)
-    }
-  })
+  self.each(fn(x) { if other.contains(x) { common.push(x) } })
   self.clear()
   common.each(fn(x) { let _ = self.insert(x) })
 }
 
 ///|
 /// Performs a difference operation (in-place), removing all elements present in another set.
-pub fn[T : Hash + Eq] IndexSet::difference(self : IndexSet[T], other : IndexSet[T]) -> Unit {
+pub fn[T : Hash + Eq] IndexSet::difference(
+  self : IndexSet[T],
+  other : IndexSet[T],
+) -> Unit {
   other.iter().each(fn(x) { let _ = self.shift_remove(x) })
 }
 
 ///|
 /// Performs a symmetric difference operation (in-place), keeping only elements present in one set but not both.
-pub fn[T : Hash + Eq] IndexSet::symmetric_difference(self : IndexSet[T], other : IndexSet[T]) -> Unit {
-  other.iter().each(fn(x) {
+pub fn[T : Hash + Eq] IndexSet::symmetric_difference(
+  self : IndexSet[T],
+  other : IndexSet[T],
+) -> Unit {
+  other
+  .iter()
+  .each(fn(x) {
     if self.contains(x) {
       let _ = self.shift_remove(x)
     } else {
@@ -235,7 +250,10 @@ pub fn[T : Hash + Eq] IndexSet::symmetric_difference(self : IndexSet[T], other :
 }
 
 ///|
-pub impl[T : Hash + Eq] Eq for IndexSet[T] with equal(self : IndexSet[T], other : IndexSet[T]) -> Bool {
+pub impl[T : Hash + Eq] Eq for IndexSet[T] with fn equal(
+  self : IndexSet[T],
+  other : IndexSet[T],
+) -> Bool {
   if self.size() != other.size() {
     return false
   }
@@ -247,12 +265,11 @@ pub impl[T : Hash + Eq] Eq for IndexSet[T] with equal(self : IndexSet[T], other 
   true
 }
 
-
-pub impl[T : ToJson] ToJson for IndexSet[T] with to_json(self : IndexSet[T]) -> Json {
+///|
+pub impl[T : ToJson] ToJson for IndexSet[T] with fn to_json(self : IndexSet[T]) -> Json {
   let arr = []
   for i in 0..<self.elements.length() {
     arr.push(self.elements[i].to_json())
   }
   Json::array(arr)
 }
-
