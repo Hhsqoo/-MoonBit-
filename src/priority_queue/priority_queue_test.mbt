@@ -55,3 +55,22 @@ test "priority_queue iter" {
   // Since 1 is top, children are in array slots 1 and 2
   debug_inspect(elements, content="[1, 3, 2]")
 }
+
+///|
+test "priority_queue_empty_operations" {
+  let pq : @priority_queue.PriorityQueue[Int] = @priority_queue.PriorityQueue::new_comparable()
+  debug_inspect(pq.peek(), content="None")
+  debug_inspect(pq.pop(), content="None")
+  debug_inspect(pq.iter().to_array(), content="[]")
+}
+
+///|
+test "priority_queue_duplicate_values" {
+  let pq = @priority_queue.PriorityQueue::new_comparable()
+  pq.push(2)
+  pq.push(2)
+  pq.push(1)
+  debug_inspect(pq.pop(), content="Some(1)")
+  debug_inspect(pq.pop(), content="Some(2)")
+  debug_inspect(pq.pop(), content="Some(2)")
+}

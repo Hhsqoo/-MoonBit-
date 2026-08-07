@@ -101,3 +101,23 @@ test "indexmap_eq_json" {
   let json = m1.to_json()
   @test.assert_eq(json.stringify(), "{\"a\":1,\"b\":2}")
 }
+
+///|
+test "indexmap_empty_and_missing_mutations" {
+  let map : IndexMap[String, Int] = IndexMap::new()
+  @test.assert_eq(map.shift_remove("missing"), None)
+  @test.assert_eq(map.swap_remove("missing"), None)
+  @test.assert_eq(map.get_or_init("created", fn() { 7 }), 7)
+  @test.assert_eq(map.get_or_init("created", fn() { 8 }), 7)
+  @test.assert_eq(map.keys().to_array(), ["created"])
+}
+
+///|
+test "indexmap_update_keeps_position" {
+  let map : IndexMap[String, Int] = IndexMap::new()
+  let _ = map.set("first", 1)
+  let _ = map.set("second", 2)
+  let _ = map.set("first", 10)
+  @test.assert_eq(map.keys().to_array(), ["first", "second"])
+  @test.assert_eq(map.values().to_array(), [10, 2])
+}

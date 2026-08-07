@@ -93,3 +93,26 @@ test "bitset_extended_ops" {
   let json = b3.to_json()
   @test.assert_eq(json.stringify(), "[10,30]")
 }
+
+///|
+test "bitset_ignores_negative_indices" {
+  let bs = BitSet::new()
+  bs.set(-1)
+  bs.flip(-32)
+  bs.clear(-1)
+  @test.assert_eq(bs.is_empty(), true)
+  @test.assert_eq(bs.get(-1), false)
+  @test.assert_eq(bs.contains(-32), false)
+}
+
+///|
+test "bitset_boundary_words" {
+  let bs = BitSet::new()
+  bs.set(31)
+  bs.set(32)
+  bs.set(63)
+  @test.assert_eq(bs.count(), 3)
+  @test.assert_eq(bs.iter().to_array(), [31, 32, 63])
+  bs.clear(32)
+  @test.assert_eq(bs.iter().to_array(), [31, 63])
+}

@@ -29,7 +29,7 @@ pub fn BitSet::new() -> BitSet {
 /// }
 /// ```
 pub fn BitSet::with_capacity(cap : Int) -> BitSet {
-  let size = (cap + 31) / 32
+  let size = if cap <= 0 { 0 } else { (cap + 31) / 32 }
   { data: Array::make(size, 0) }
 }
 
@@ -58,6 +58,9 @@ fn BitSet::ensure_capacity(self : BitSet, bit_index : Int) -> Unit {
 /// }
 /// ```
 pub fn BitSet::set(self : BitSet, index : Int) -> Unit {
+  if index < 0 {
+    return
+  }
   self.ensure_capacity(index)
   let array_index = index / 32
   let bit_offset = index % 32
@@ -77,6 +80,9 @@ pub fn BitSet::set(self : BitSet, index : Int) -> Unit {
 /// }
 /// ```
 pub fn BitSet::get(self : BitSet, index : Int) -> Bool {
+  if index < 0 {
+    return false
+  }
   let array_index = index / 32
   if array_index >= self.data.length() {
     return false
