@@ -4,4 +4,6 @@ import {
   "Hhsqoo/moon-collections/src/deque",
 }
 
-pkgtype(kind: "executable")
+options(
+  "is-main": true,
+)
