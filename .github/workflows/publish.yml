@@ -13,20 +13,26 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: install-ubuntu
-        run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Setup MoonBit 0.10.3
+        uses: hustcer/setup-moonbit@v1
+        with:
+          version: 0.10.3+16975d007
+          core-version: 0.10.3+16975d007
 
-      - name: post install
+      - name: Update dependencies
         run: |
           moon version --all
           moon update
 
-      - name: prepublish check
+      - name: Prepublish validation
         run: |
-          moon check
-          moon test
+          moon fmt --check
+          moon check --fmt --deny-warn
+          moon check --target all --deny-warn
+          moon build --target all
+          moon test --target all --deny-warn
+          moon info
+          git diff --exit-code
 
       - name: publish
         env:

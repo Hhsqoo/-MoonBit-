@@ -1,87 +1,130 @@
-<div align="center">
-  <h1>🌕 Moon Collections</h1>
-  <p><strong>面向 MoonBit 的高性能扩展数据结构核心库</strong></p>
-  
-  [![MoonBit](https://img.shields.io/badge/Language-MoonBit-purple.svg)](https://moonbitlang.com)
-  [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-</div>
+# Moon Collections
 
-## ✨ 简介
+面向 MoonBit 生态的高性能扩展数据结构库，提供有序映射、有序集合、位图、缓存、堆和 AVL 有序容器。项目使用纯 MoonBit 实现，不依赖 C/Wasm 外部绑定。
 
-`moon-collections` 致力于为 MoonBit 生态提供高性能、稳定且经过充分测试的扩展数据结构。由于底层的严密优化，本项目特别适合 WebAssembly 以及前端/系统级高性能场景。它完美填补了 MoonBit 标准库中在特定高性能场景下的空白。
+[![MoonBit CI](https://github.com/Hhsqoo/moon-collections/actions/workflows/ci.yml/badge.svg)](https://github.com/Hhsqoo/moon-collections/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-本项目完全兼容 **MoonBit v0.10.0+ (2026年最新标准)**，实现了零警告（zero warnings），且支持完备的测试、格式规范以及丰富的文档级 `mbt check` 用例。
+## 项目状态
 
-## 📦 包含模块
+- 当前模块版本：`0.3.0`
+- 推荐工具链：MoonBit `0.10.3`；本地验证也覆盖了 `0.10.4`
+- 目标后端：`wasm`、`wasm-gc`、`js`、`native`、`llvm`
+- 当前测试规模：95 个测试用例，包含空集合、重复插入、边界索引、淘汰顺序、堆耗尽、AVL 删除和双端队列扩容等场景
+- 开源协议：Apache-2.0
 
-### 1. `IndexMap[K, V]` (保持插入顺序的哈希表)
-内部巧妙融合了密集数组与稀疏映射，不仅能实现 $O(1)$ 的高速查询，还能**严格按照插入顺序进行遍历**。
-- 非常适合序列化/反序列化（如 JSON）。
-- 支持符合 Rust 生态 `indexmap` 规范的删除方式：
-  - `shift_remove`：平移式删除，保持原有插入顺序，时间复杂度 $O(N)$。
-  - `swap_remove`：交换式删除，与末尾元素交换，不保持顺序但速度极快，时间复杂度 $O(1)$。
-- 提供了键/值/元素迭代器：`keys()`、`values()`、`iter()` 和 `iter2()`。
-- 实现极简接口：`is_empty()`、`clear()`、`from_iter()`、`get_or_init()`，以及 `Eq`、`Debug` 和 `ToJson` 协议。
+## 包含模块
 
-### 2. `IndexSet[T]` (有序集合)
-基于 `IndexMap` 衍生的高性能有序集合，自动去重且保留元素的插入次序。
-- 提供了 `shift_remove` 与 `swap_remove` 两种删除策略。
-- 原生支持集合代数运算：`union`（并集）、`intersection`（交集）、`difference`（差集）与 `symmetric_difference`（对称差集）。
-- 支持迭代器 `iter()`，并实现了 `Eq`、`Debug` 和 `ToJson` 协议。
+| 包 | 作用 | 典型复杂度 |
+| --- | --- | --- |
+| `src/indexmap` | 保持插入顺序的哈希映射 | 查询/更新平均 `O(1)`；`shift_remove` 为 `O(n)`；`swap_remove` 平均 `O(1)` |
+| `src/indexset` | 保持插入顺序的集合 | 插入/查询平均 `O(1)` |
+| `src/bitset` | 基于 `Array[Int]` 的动态位图 | 单点操作 `O(1)`；集合运算按机器字长度批量处理 |
+| `src/lru_cache` | 双向链表 + 哈希表的 LRU 缓存 | `get`/`set`/`remove` 平均 `O(1)` |
+| `src/priority_queue` | 支持自定义比较器的二叉堆 | `peek` 为 `O(1)`；`push`/`pop` 为 `O(log n)` |
+| `src/sorted_map` | AVL 树有序映射 | 查询/插入/删除为 `O(log n)` |
+| `src/sorted_set` | 基于 `SortedMap[T, Unit]` 的 AVL 有序集合 | 查询/插入/删除为 `O(log n)` |
+| `src/deque` | 基于循环缓冲区的双端队列 | 两端插入/删除均摊 `O(1)` |
 
-### 3. `BitSet` (高效位图)
-基于原生的 `Array[Int]` 构建，完美封装了位操作。
-- 支持 `set`, `get`, `clear`, `flip` 等原子操作，以及别名方法 `contains`。
-- 使用机器级指令 `Int::popcnt` 实现的 `count()` 方法，用于极速计算被置为 true 的 bit 总数。
-- 原生支持集合级别的 `union` (并集)、`intersection` (交集)、`difference` (差集) 和 `symmetric_difference` (对称差集)。
-- 实现了 `iter()` 迭代器，仅遍历所有值为 true 的索引，极大提高稀疏矩阵下的检索效率。
-- 实现 `Eq`、`Debug`、`Show` 和 `ToJson` 协议，节省大量内存（是常规 Bool 数组的约 32 倍空间利用率）。
+## 安装与使用
 
-## 🚀 快速入门
+发布到 Mooncakes 后，在你的 MoonBit 模块中执行：
 
-### IndexMap / IndexSet 示例
-
-```moonbit
-let map : IndexMap[String, Int] = IndexMap::new()
-map.set("moon", 1)
-map.set("bit", 2)
-map.set("lang", 3)
-
-// 保证按照插入的顺序输出：moon, bit, lang
-map.each(fn(k, v) {
-  println(k)
-})
-
-// 键迭代器
-let keys = map.keys().to_array() // ["moon", "bit", "lang"]
-
-// 快速交换删除 O(1)
-map.swap_remove("moon") 
-let keys_after = map.keys().to_array() // ["lang", "bit"]
+```bash
+moon add Hhsqoo/moon-collections
 ```
 
-### BitSet 示例
+在目标包的 `moon.pkg` 中导入需要的包：
 
 ```moonbit
-let bs1 = BitSet::new()
-bs1.set(10)
-bs1.set(20)
-
-let bs2 = BitSet::new()
-bs2.set(20)
-bs2.set(30)
-
-// 集合并集
-bs1.union(bs2)
-assert_eq(bs1.contains(30), true) // true
-
-// 计算置位总数
-println(bs1.count().to_string()) // 3
-
-// 迭代器输出置位索引
-let indices = bs1.iter().to_array() // [10, 20, 30]
+import {
+  "Hhsqoo/moon-collections/src/indexmap" @indexmap,
+  "Hhsqoo/moon-collections/src/bitset" @bitset,
+}
 ```
 
-## 🛡️ 贡献与许可
-该项目遵循 Apache 2.0 许可证。本项目是为了参赛构思构建，也欢迎社区提交 Issue 和 PR 共同完善 MoonBit 的基础设施！
+示例：
 
+```moonbit
+let map : @indexmap.IndexMap[String, Int] = @indexmap.IndexMap::new()
+let _ = map.set("moon", 1)
+let _ = map.set("bit", 2)
+println("keys: \{map.keys().to_array()}")
+
+let bits = @bitset.BitSet::new()
+bits.set(31)
+bits.set(32)
+println("set bits: \{bits.iter().to_array()}")
+```
+
+完整可运行示例位于 `src/examples`：
+
+```bash
+moon run src/examples
+```
+
+## 开发与验证
+
+```bash
+moon update
+moon fmt
+moon check --fmt --deny-warn
+moon check --target all --deny-warn
+moon build --target all
+moon test --target all --deny-warn
+moon info
+git diff --exit-code
+```
+
+`moon fmt --deny-warn` 和 `moon info --deny-warn` 不是当前 CLI 的有效参数：格式检查使用 `moon fmt --check` 或 `moon check --fmt --deny-warn`；接口检查使用 `moon info` 后检查生成的 `pkg.generated.mbti` 是否产生 diff。CI 对这些步骤做了明确验证。
+
+Windows 原生目标需要 C 编译器。CI 使用 MSYS2 UCRT64 + MinGW GCC；本地可以将 `C:\msys64\ucrt64\bin` 加入 `PATH` 后执行 `--target native` 或 `--target all`。
+
+## 可复现基准
+
+基准入口是 `src/benchmarks`，固定执行 100,000 次映射写入/查询，以及每 3 个位置设置一次位图再遍历：
+
+```bash
+moon run src/benchmarks --target native
+```
+
+在 Windows 11、MSYS2 UCRT64、MoonBit 0.10.4 本地运行 5 次的中位数如下。该数据用于复现实验方法，不是跨机器性能承诺：
+
+| 工作负载 | 中位耗时 | 校验和 |
+| --- | ---: | ---: |
+| `IndexMap` 100,000 次写入 + 查询 | 28 ms | `1409965408` |
+| `BitSet` 100,000 次设置 + 遍历 | 28 ms | `1666683333` |
+
+如需比较不同机器或后端，请保留工具链版本、目标后端和工作负载，并重复运行至少 5 次。
+
+## 项目结构
+
+```text
+moon.mod                 # 模块元数据和版本
+src/indexmap             # 有序哈希映射
+src/indexset             # 有序集合
+src/bitset               # 动态位图
+src/lru_cache            # LRU 缓存
+src/priority_queue       # 二叉堆优先队列
+src/sorted_map            # AVL 有序映射
+src/sorted_set            # AVL 有序集合
+src/deque                 # 循环缓冲双端队列
+src/examples              # 可直接运行的示例
+src/benchmarks            # 可复现 native 基准入口
+docs/architecture.md     # 数据结构和不变量
+docs/performance.md      # 基准方法与数据
+pkg.generated.mbti        # moon info 生成的公共接口摘要
+```
+
+公共接口文件由 `moon info` 生成并纳入版本控制，修改公共 API 时请同时检查接口 diff。测试文件采用 `*_test.mbt`，文档中的代码示例应保持可复制运行。
+
+## 贡献
+
+请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。新功能应同时提供边界测试、README/API 示例和必要的复杂度说明；提交前至少运行格式、全目标检查、测试和接口漂移检查。
+
+## 许可证与镜像
+
+本项目采用 [Apache License 2.0](LICENSE)。
+
+- GitHub：<https://github.com/Hhsqoo/moon-collections>
+- Gitlink：<https://gitlink.org.cn/Hsoop/moon-collections>

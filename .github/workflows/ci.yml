@@ -2,37 +2,65 @@ name: MoonBit CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
-    name: Test (${{ matrix.os }})
+  check-build-test:
+    name: Check, build, and test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
 
+    defaults:
+      run:
+        shell: bash
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Setup MoonBit
+      - name: Setup MoonBit 0.10.3
         uses: hustcer/setup-moonbit@v1
+        with:
+          version: 0.10.3+16975d007
+          core-version: 0.10.3+16975d007
 
-      - name: Verify Format
-        run: moon check --fmt --deny-warn
+      - name: Setup native compiler on Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
 
-      - name: Run Compiler Check
-        run: moon check --deny-warn
+      - name: Verify toolchain and dependencies
+        run: |
+          moon version --all
+          moon update
 
-      - name: Generate Interfaces
-        run: moon info
+      - name: Format and warning checks
+        run: |
+          moon fmt --check
+          moon check --fmt --deny-warn
+          moon check --deny-warn
 
-      - name: Check Interface Diff
-        run: git diff --exit-code
+      - name: Build every backend
+        run: moon build --target all
 
-      - name: Run Tests
-        run: moon test
+      - name: Test every backend
+        run: moon test --target all --deny-warn
+
+      - name: Generate and verify public interfaces
+        run: |
+          moon info
+          git diff --exit-code

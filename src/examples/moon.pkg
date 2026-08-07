@@ -1,8 +1,9 @@
 import {
   "Hhsqoo/moon-collections/src/indexmap",
   "Hhsqoo/moon-collections/src/bitset",
+  "Hhsqoo/moon-collections/src/deque",
 }
 
 options(
-  is_main: true,
+  "is-main": true,
 )

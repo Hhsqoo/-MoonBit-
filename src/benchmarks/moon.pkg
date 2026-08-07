@@ -1,0 +1,9 @@
+import {
+  "Hhsqoo/moon-collections/src/bitset",
+  "Hhsqoo/moon-collections/src/indexmap",
+  "moonbitlang/core/env",
+}
+
+options(
+  "is-main": true,
+)

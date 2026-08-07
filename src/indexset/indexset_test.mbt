@@ -105,3 +105,13 @@ test "indexset_eq_json" {
   let json = s1.to_json()
   @test.assert_eq(json.stringify(), "[\"a\",\"b\"]")
 }
+
+///|
+test "indexset_empty_and_clear" {
+  let set : IndexSet[String] = IndexSet::new()
+  @test.assert_eq(set.shift_remove("missing"), false)
+  @test.assert_eq(set.swap_remove("missing"), false)
+  set.clear()
+  @test.assert_eq(set.is_empty(), true)
+  @test.assert_eq(set.iter().to_array(), [])
+}

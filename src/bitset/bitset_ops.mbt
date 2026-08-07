@@ -11,6 +11,9 @@
 /// }
 /// ```
 pub fn BitSet::clear(self : BitSet, index : Int) -> Unit {
+  if index < 0 {
+    return
+  }
   let array_index = index / 32
   if array_index < self.data.length() {
     let bit_offset = index % 32
@@ -32,6 +35,9 @@ pub fn BitSet::clear(self : BitSet, index : Int) -> Unit {
 /// }
 /// ```
 pub fn BitSet::flip(self : BitSet, index : Int) -> Unit {
+  if index < 0 {
+    return
+  }
   self.ensure_capacity(index)
   let array_index = index / 32
   let bit_offset = index % 32

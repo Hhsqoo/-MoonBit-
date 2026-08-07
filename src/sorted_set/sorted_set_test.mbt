@@ -44,3 +44,13 @@ test "sorted_set clear" {
   debug_inspect(set.size(), content="0")
   debug_inspect(set.is_empty(), content="true")
 }
+
+///|
+test "sorted_set_empty_remove_and_clear" {
+  let set = @sorted_set.SortedSet::new_comparable()
+  debug_inspect(set.remove("missing"), content="false")
+  let _ = set.insert("key")
+  set.clear()
+  debug_inspect(set.size(), content="0")
+  debug_inspect(set.iter().to_array(), content="[]")
+}

@@ -51,3 +51,14 @@ test "sorted_map clear" {
   debug_inspect(map.length(), content="0")
   debug_inspect(map.is_empty(), content="true")
 }
+
+///|
+test "sorted_map_missing_remove_and_update" {
+  let map = @sorted_map.SortedMap::new_comparable()
+  debug_inspect(map.remove("missing"), content="None")
+  map.set("key", 1)
+  map.set("key", 2)
+  debug_inspect(map.length(), content="1")
+  debug_inspect(map.get("key"), content="Some(2)")
+  debug_inspect(map.iter().to_array(), content="[(\"key\", 2)]")
+}

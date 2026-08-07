@@ -33,4 +33,12 @@ fn main {
   let _ = map.swap_remove("first")
   println("After swap_remove('first'), keys: \{map.keys().to_array()}")
   println("JSON representation of map: " + map.to_json().stringify())
+
+  // Example 3: Deque
+  println("\n[Deque Example]")
+  let deque : @deque.Deque[String] = @deque.Deque::new(2)
+  deque.push_back("middle")
+  deque.push_front("first")
+  deque.push_back("last")
+  println("Deque order: \{deque.to_array()}")
 }
