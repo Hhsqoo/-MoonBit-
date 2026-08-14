@@ -6,7 +6,7 @@
 
 ## 2. 项目简介
 
-项目为 MoonBit 生态提供可复用的数据结构包，当前包含 `IndexMap`、`IndexSet`、`BitSet`、`LruCache`、`PriorityQueue`、`SortedMap` 和 `SortedSet`。代码全部使用 MoonBit 原生实现，围绕顺序保持、位压缩、缓存淘汰、优先级调度和有序查询等常见基础设施场景提供清晰 API。
+项目为 MoonBit 生态提供可复用的数据结构与算法包，当前包含 `IndexMap`、`IndexSet`、`BitSet`、`LruCache`、`PriorityQueue`、`SortedMap`、`SortedSet`、`Deque`、`Graph` 和 `DisjointSet`。代码全部使用 MoonBit 原生实现，围绕顺序保持、位压缩、缓存淘汰、优先级调度、有序查询、依赖分析和连通性计算等基础设施场景提供清晰 API。
 
 ## 3. 方向与用户
 
@@ -21,6 +21,8 @@
 - `PriorityQueue`：支持自定义比较器的二叉堆。
 - `SortedMap`/`SortedSet`：基于 AVL 树的有序映射和有序集合。
 - `Deque`：基于可扩容循环缓冲区的双端队列，支持两端均摊 `O(1)` 插入和删除。
+- `Graph`：确定性邻接表图，支持 BFS/DFS、最短路径、环检测、拓扑排序、反向图和连通分量。
+- `DisjointSet`：基于路径压缩和按秩合并的整数并查集，支持组件大小、成员查询和重置。
 - `src/examples`：可复制运行的入门示例。
 - `src/benchmarks`：固定工作负载的 native 基准入口和真实输出校验和。
 
@@ -39,7 +41,7 @@
 - GitHub：<https://github.com/Hhsqoo/moon-collections>
 - Gitlink：<https://gitlink.org.cn/Hsoop/moon-collections>
 
-两个镜像由同一位项目创建者维护，Gitlink 不额外虚构贡献者；发布前应确认两端 `main` 指向同一提交。
+两个镜像由同一位项目创建者维护，Gitlink 不额外虚构贡献者；默认开发分支为 `main`，发布前应确认两端 `main` 指向同一提交。
 
 ## 8. 验收复现入口
 

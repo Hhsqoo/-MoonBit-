@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-08-14
+
+- Added the reusable `Graph` package with deterministic adjacency lists, BFS/DFS, shortest paths, cycle detection, topological sorting, reverse graphs, and weakly connected components.
+- Added the `DisjointSet` package with path compression, union by rank, component sizes, members, representatives, and reset support.
+- Expanded runnable examples and acceptance documentation.
+- Clarified that CI validates wasm, wasm-gc, js, and native; LLVM remains experimental.
+- Hardened Mooncakes credential cleanup in the publish workflow.
+
 ## [0.3.0] - 2026-08-08
 
 ### Added

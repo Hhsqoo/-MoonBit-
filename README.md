@@ -1,16 +1,16 @@
 # Moon Collections
 
-面向 MoonBit 生态的高性能扩展数据结构库，提供有序映射、有序集合、位图、缓存、堆和 AVL 有序容器。项目使用纯 MoonBit 实现，不依赖 C/Wasm 外部绑定。
+面向 MoonBit 生态的高性能扩展数据结构与算法库，提供有序映射、有序集合、位图、缓存、堆、图算法、并查集和 AVL 有序容器。项目使用纯 MoonBit 实现，不依赖 C/Wasm 外部绑定。
 
 [![MoonBit CI](https://github.com/Hhsqoo/moon-collections/actions/workflows/ci.yml/badge.svg)](https://github.com/Hhsqoo/moon-collections/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 ## 项目状态
 
-- 当前模块版本：`0.3.0`
-- 推荐工具链：MoonBit `0.10.3`；本地验证也覆盖了 `0.10.4`
-- 目标后端：`wasm`、`wasm-gc`、`js`、`native`、`llvm`
-- 当前测试规模：95 个测试用例，包含空集合、重复插入、边界索引、淘汰顺序、堆耗尽、AVL 删除和双端队列扩容等场景
+- 当前模块版本：`0.4.0`
+- 推荐工具链：MoonBit `0.10.3+16975d007`
+- CI 验证后端：`wasm`、`wasm-gc`、`js`、`native`；LLVM 是实验性后端，不包含在 `--target all` 中
+- 当前测试规模：105 个测试用例，覆盖集合、图遍历、连通性、空集合、重复插入、边界索引、淘汰顺序、堆耗尽、AVL 删除和双端队列扩容等场景
 - 开源协议：Apache-2.0
 
 ## 包含模块
@@ -25,6 +25,8 @@
 | `src/sorted_map` | AVL 树有序映射 | 查询/插入/删除为 `O(log n)` |
 | `src/sorted_set` | 基于 `SortedMap[T, Unit]` 的 AVL 有序集合 | 查询/插入/删除为 `O(log n)` |
 | `src/deque` | 基于循环缓冲区的双端队列 | 两端插入/删除均摊 `O(1)` |
+| `src/graph` | 确定性邻接表图与图算法 | 遍历 `O(V+E)`；拓扑排序 `O(V+E)` |
+| `src/disjoint_set` | 路径压缩并查集 | 合并/查询近似 `O(α(n))` |
 
 ## 安装与使用
 
@@ -40,6 +42,8 @@ moon add Hhsqoo/moon-collections
 import {
   "Hhsqoo/moon-collections/src/indexmap" @indexmap,
   "Hhsqoo/moon-collections/src/bitset" @bitset,
+  "Hhsqoo/moon-collections/src/graph" @graph,
+  "Hhsqoo/moon-collections/src/disjoint_set" @disjoint_set,
 }
 ```
 
@@ -55,6 +59,15 @@ let bits = @bitset.BitSet::new()
 bits.set(31)
 bits.set(32)
 println("set bits: \{bits.iter().to_array()}")
+
+let dependencies : @graph.Graph[String] = @graph.Graph::new(true)
+let _ = dependencies.add_edge("parse", "typecheck")
+let _ = dependencies.add_edge("typecheck", "codegen")
+println("build order: \{dependencies.topological_sort()}")
+
+let connectivity = @disjoint_set.DisjointSet::new(4)
+let _ = connectivity.union(0, 1)
+println("connected: \{connectivity.connected(0, 1)}")
 ```
 
 完整可运行示例位于 `src/examples`：
@@ -62,6 +75,9 @@ println("set bits: \{bits.iter().to_array()}")
 ```bash
 moon run src/examples
 ```
+
+图算法和并查集的 API、复杂度与应用场景见
+[docs/graph-and-connectivity.md](docs/graph-and-connectivity.md)。
 
 ## 开发与验证
 
@@ -111,6 +127,7 @@ src/sorted_set            # AVL 有序集合
 src/deque                 # 循环缓冲双端队列
 src/examples              # 可直接运行的示例
 src/benchmarks            # 可复现 native 基准入口
+docs/graph-and-connectivity.md # 图算法与并查集使用说明
 docs/architecture.md     # 数据结构和不变量
 docs/performance.md      # 基准方法与数据
 pkg.generated.mbti        # moon info 生成的公共接口摘要
@@ -124,7 +141,7 @@ pkg.generated.mbti        # moon info 生成的公共接口摘要
 
 ## 许可证与镜像
 
-本项目采用 [Apache License 2.0](LICENSE)。
+本项目采用 [Apache License 2.0](LICENSE)。默认开发分支为 `main`；`master` 仅为历史镜像分支。
 
 - GitHub：<https://github.com/Hhsqoo/moon-collections>
 - Gitlink：<https://gitlink.org.cn/Hsoop/moon-collections>

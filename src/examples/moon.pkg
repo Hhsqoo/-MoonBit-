@@ -2,6 +2,8 @@ import {
   "Hhsqoo/moon-collections/src/indexmap",
   "Hhsqoo/moon-collections/src/bitset",
   "Hhsqoo/moon-collections/src/deque",
+  "Hhsqoo/moon-collections/src/graph",
+  "Hhsqoo/moon-collections/src/disjoint_set",
 }
 
 options(

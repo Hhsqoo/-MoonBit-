@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Hhsqoo/moon-collections/src/graph"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Graph[K] {
+  directed : Bool
+  adjacency : Map[K, Array[K]]
+  vertex_order : Array[K]
+  mut edges : Int
+} derive(@debug.Debug)
+pub fn[K : Hash + Eq] Graph::add_edge(Self[K], K, K) -> Bool
+pub fn[K : Hash + Eq] Graph::add_vertex(Self[K], K) -> Bool
+pub fn[K : Hash + Eq] Graph::bfs(Self[K], K) -> Array[K]
+pub fn[K] Graph::clear(Self[K]) -> Unit
+pub fn[K : Hash + Eq] Graph::connected_components(Self[K]) -> Array[Array[K]]
+pub fn[K : Hash + Eq] Graph::contains_vertex(Self[K], K) -> Bool
+pub fn[K : Hash + Eq] Graph::degree(Self[K], K) -> Int
+pub fn[K : Hash + Eq] Graph::dfs(Self[K], K) -> Array[K]
+pub fn[K] Graph::edge_count(Self[K]) -> Int
+pub fn[K : Hash + Eq] Graph::has_cycle(Self[K]) -> Bool
+pub fn[K : Hash + Eq] Graph::has_edge(Self[K], K, K) -> Bool
+pub fn[K : Hash + Eq] Graph::in_degree(Self[K], K) -> Int
+pub fn[K] Graph::is_directed(Self[K]) -> Bool
+pub fn[K] Graph::is_empty(Self[K]) -> Bool
+pub fn[K : Hash + Eq] Graph::iter_edges(Self[K]) -> Iter[(K, K)]
+pub fn[K : Hash + Eq] Graph::neighbors(Self[K], K) -> Array[K]
+pub fn[K] Graph::new(Bool) -> Self[K]
+pub fn[K : Hash + Eq] Graph::out_degree(Self[K], K) -> Int
+pub fn[K : Hash + Eq] Graph::remove_edge(Self[K], K, K) -> Bool
+pub fn[K : Hash + Eq] Graph::remove_vertex(Self[K], K) -> Bool
+pub fn[K : Hash + Eq] Graph::reverse(Self[K]) -> Self[K]
+pub fn[K : Hash + Eq] Graph::shortest_path(Self[K], K, K) -> Array[K]?
+pub fn[K : Hash + Eq] Graph::topological_sort(Self[K]) -> Result[Array[K], String]
+pub fn[K] Graph::vertex_count(Self[K]) -> Int
+pub fn[K] Graph::vertices(Self[K]) -> Iter[K]
+
+// Type aliases
+
+// Traits
+

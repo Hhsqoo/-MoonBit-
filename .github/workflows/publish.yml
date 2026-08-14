@@ -44,6 +44,10 @@ jobs:
             echo "Please contact an admin to grant access to this secret."
             exit 1
           fi
-          echo "$SECRET" > ~/.moon/credentials.json
+          credential_file="$HOME/.moon/credentials.json"
+          cleanup_credentials() {
+            rm -f "$credential_file"
+          }
+          trap cleanup_credentials EXIT
+          printf '%s' "$SECRET" > "$credential_file"
           moon publish
-          rm ~/.moon/credentials.json

@@ -14,6 +14,8 @@ Each directory under `src/` is a MoonBit package with its own `moon.pkg`. The pa
 | `sorted_map` | AVL tree with node heights | In-order traversal is sorted and every node balance factor is in `[-1, 1]` |
 | `sorted_set` | `SortedMap[T, Unit]` facade | Key uniqueness and ordering are inherited from `SortedMap` |
 | `deque` | Growable circular buffer | Live elements occupy exactly `size` logical positions from `head` |
+| `graph` | Adjacency map plus insertion-ordered vertex and neighbor arrays | Duplicate edges are rejected and undirected edges are counted once |
+| `disjoint_set` | Parent, rank, and component-size arrays | Every valid element has one root; component count decreases only on successful union |
 
 ## Mutation semantics
 
@@ -23,6 +25,9 @@ Each directory under `src/` is a MoonBit package with its own `moon.pkg`. The pa
 - `BitSet` grows on non-negative `set`/`flip`; reads and clears outside the current range are safe no-ops. Negative indexes are always ignored.
 - An LRU capacity less than one is normalized to one so that `set` always has a well-defined result.
 - `SortedMap` and `SortedSet` use the caller's comparator. `new_comparable()` is available when the key type implements `Compare`.
+- `Graph` preserves insertion order for vertices and neighbors, inserts missing endpoints when adding an edge, and treats reverse undirected entries as one logical edge.
+- `Graph::topological_sort` rejects undirected graphs and reports cycles instead of returning a partial order. `connected_components` uses weak connectivity for directed graphs.
+- `DisjointSet` accepts only the fixed domain `0..<n`; invalid indices return safe option/boolean results. Path compression is applied during `find`, component queries, and enumeration.
 
 ## Public API review
 

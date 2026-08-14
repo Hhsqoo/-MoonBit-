@@ -31,3 +31,5 @@ moon run src/benchmarks --target native
 - `LruCache` 的哈希查找和链表摘接为平均 `O(1)`。
 - `PriorityQueue` 的堆顶读取为 `O(1)`，插入和删除堆顶为 `O(log n)`。
 - `SortedMap`/`SortedSet` 的 AVL 操作为 `O(log n)`，遍历为 `O(n)`。
+- `Graph` 的 BFS、DFS、最短路径、环检测和拓扑排序为 `O(V + E)`；邻接表空间为 `O(V + E)`。
+- `DisjointSet` 的 `find`/`union` 为近似 `O(alpha(n))` 摊销复杂度；完整组件枚举为 `O(n)`。

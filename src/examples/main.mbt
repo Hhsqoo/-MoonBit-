@@ -41,4 +41,20 @@ fn main {
   deque.push_front("first")
   deque.push_back("last")
   println("Deque order: \{deque.to_array()}")
+
+  // Example 4: Graph dependency order
+  println("\n[Graph Example]")
+  let graph : @graph.Graph[String] = @graph.Graph::new(true)
+  let _ = graph.add_edge("parse", "typecheck")
+  let _ = graph.add_edge("typecheck", "codegen")
+  println("Build order: \{graph.topological_sort()}")
+  println("Shortest path: \{graph.shortest_path("parse", "codegen")}")
+
+  // Example 5: Disjoint-set connectivity
+  println("\n[DisjointSet Example]")
+  let connectivity = @disjoint_set.DisjointSet::new(5)
+  let _ = connectivity.union(0, 1)
+  let _ = connectivity.union(1, 2)
+  println("0 connected to 2? " + connectivity.connected(0, 2).to_string())
+  println("Components: \{connectivity.components()}")
 }
