@@ -27,4 +27,3 @@ pub fn[T] SortedSet::size(Self[T]) -> Int
 // Type aliases
 
 // Traits
-

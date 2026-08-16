@@ -2,7 +2,7 @@
 /// Returns all components in first-member order, with members in index order.
 pub fn DisjointSet::components(self : DisjointSet) -> Array[Array[Int]] {
   let groups : Array[Array[Int]] = []
-  let group_index : Map[Int, Int] = Map::default()
+  let group_index : Map[Int, Int] = Default::default()
   for index in 0..<self.parent.length() {
     let root = self.root(index)
     match group_index.get(root) {

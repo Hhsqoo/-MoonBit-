@@ -22,7 +22,7 @@ pub struct IndexMap[K, V] {
 /// }
 /// ```
 pub fn[K, V] IndexMap::new() -> IndexMap[K, V] {
-  { entries: [], map: Map::default() }
+  { entries: [], map: Default::default() }
 }
 
 ///|
@@ -305,7 +305,7 @@ pub impl[K : Hash + Eq, V : Eq] Eq for IndexMap[K, V] with fn equal(
 pub impl[K : Show, V : ToJson] ToJson for IndexMap[K, V] with fn to_json(
   self : IndexMap[K, V],
 ) -> Json {
-  let map = Map::default()
+  let map : Map[String, Json] = Default::default()
   for i in 0..<self.entries.length() {
     let entry = self.entries[i]
     map.set(Show::to_string(entry.key), entry.value.to_json())

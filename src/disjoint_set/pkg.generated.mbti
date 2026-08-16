@@ -32,4 +32,3 @@ pub fn DisjointSet::union(Self, Int, Int) -> Bool
 // Type aliases
 
 // Traits
-

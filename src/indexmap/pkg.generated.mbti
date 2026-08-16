@@ -40,4 +40,3 @@ pub impl[K : Show, V : ToJson] ToJson for IndexMap[K, V]
 // Type aliases
 
 // Traits
-

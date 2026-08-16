@@ -45,4 +45,3 @@ pub fn[K] Graph::vertices(Self[K]) -> Iter[K]
 // Type aliases
 
 // Traits
-

@@ -16,7 +16,7 @@ pub struct Graph[K] {
 /// Creates a graph. When directed is false, every edge is available in both
 /// directions.
 pub fn[K] Graph::new(directed : Bool) -> Graph[K] {
-  { directed, adjacency: Map::default(), vertex_order: [], edges: 0 }
+  { directed, adjacency: Default::default(), vertex_order: [], edges: 0 }
 }
 
 ///|
@@ -163,7 +163,7 @@ pub fn[K] Graph::vertices(self : Graph[K]) -> Iter[K] {
 /// Returns all logical edges in deterministic vertex and neighbor order.
 pub fn[K : Hash + Eq] Graph::iter_edges(self : Graph[K]) -> Iter[(K, K)] {
   let result : Array[(K, K)] = []
-  let seen : Map[(K, K), Unit] = Map::default()
+  let seen : Map[(K, K), Unit] = Default::default()
   for from in self.vertex_order {
     match self.adjacency.get(from) {
       Some(neighbors) =>

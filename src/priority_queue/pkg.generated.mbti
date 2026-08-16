@@ -27,4 +27,3 @@ pub fn[T] PriorityQueue::push(Self[T], T) -> Unit
 // Type aliases
 
 // Traits
-

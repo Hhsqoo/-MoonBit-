@@ -32,7 +32,7 @@ jobs:
           moon build --target all
           moon test --target all --deny-warn
           moon info
-          git diff --exit-code
+          git diff --exit-code --ignore-blank-lines
 
       - name: publish
         env:

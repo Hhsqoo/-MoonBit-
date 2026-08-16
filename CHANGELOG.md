@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1] - 2026-08-16
+
+- Improved compatibility with the current MoonBit toolchain, including executable package manifests, default construction APIs, and generated-interface checks.
+
 ## [0.4.0] - 2026-08-14
 
 - Added the reusable `Graph` package with deterministic adjacency lists, BFS/DFS, shortest paths, cycle detection, topological sorting, reverse graphs, and weakly connected components.
@@ -7,6 +11,7 @@
 - Expanded runnable examples and acceptance documentation.
 - Clarified that CI validates wasm, wasm-gc, js, and native; LLVM remains experimental.
 - Hardened Mooncakes credential cleanup in the publish workflow.
+- Updated executable package manifests and default construction APIs for MoonBit 0.10.7 compatibility while retaining the pinned 0.10.3 CI baseline.
 
 ## [0.3.0] - 2026-08-08
 

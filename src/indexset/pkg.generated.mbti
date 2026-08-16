@@ -37,4 +37,3 @@ pub impl[T : ToJson] ToJson for IndexSet[T]
 // Type aliases
 
 // Traits
-

@@ -27,7 +27,7 @@ pub struct LruCache[K, V] {
 /// ```
 pub fn[K, V] LruCache::new(capacity : Int) -> LruCache[K, V] {
   let cap = if capacity <= 0 { 1 } else { capacity }
-  { capacity: cap, map: Map::default(), head: None, tail: None }
+  { capacity: cap, map: Default::default(), head: None, tail: None }
 }
 
 ///|

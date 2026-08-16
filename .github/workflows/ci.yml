@@ -63,4 +63,4 @@ jobs:
       - name: Generate and verify public interfaces
         run: |
           moon info
-          git diff --exit-code
+          git diff --exit-code --ignore-blank-lines

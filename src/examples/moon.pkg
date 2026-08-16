@@ -6,6 +6,4 @@ import {
   "Hhsqoo/moon-collections/src/disjoint_set",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

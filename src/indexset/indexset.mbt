@@ -16,7 +16,7 @@ pub struct IndexSet[T] {
 /// }
 /// ```
 pub fn[T] IndexSet::new() -> IndexSet[T] {
-  { elements: [], map: Map::default() }
+  { elements: [], map: Default::default() }
 }
 
 ///|

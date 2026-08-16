@@ -4,7 +4,7 @@ pub fn[K : Hash + Eq] Graph::bfs(self : Graph[K], start : K) -> Array[K] {
   if !self.contains_vertex(start) {
     return []
   }
-  let visited : Map[K, Unit] = Map::default()
+  let visited : Map[K, Unit] = Default::default()
   let queue : Array[K] = [start]
   let result : Array[K] = []
   visited.set(start, ())
@@ -29,7 +29,7 @@ pub fn[K : Hash + Eq] Graph::dfs(self : Graph[K], start : K) -> Array[K] {
   if !self.contains_vertex(start) {
     return []
   }
-  let visited : Map[K, Unit] = Map::default()
+  let visited : Map[K, Unit] = Default::default()
   let stack : Array[K] = [start]
   let result : Array[K] = []
   while !stack.is_empty() {
@@ -58,8 +58,8 @@ pub fn[K : Hash + Eq] Graph::shortest_path(
   if !self.contains_vertex(start) || !self.contains_vertex(goal) {
     return None
   }
-  let visited : Map[K, Unit] = Map::default()
-  let previous : Map[K, K] = Map::default()
+  let visited : Map[K, Unit] = Default::default()
+  let previous : Map[K, K] = Default::default()
   let queue : Array[K] = [start]
   visited.set(start, ())
   let mut head = 0
@@ -98,7 +98,7 @@ pub fn[K : Hash + Eq] Graph::has_cycle(self : Graph[K]) -> Bool {
   if self.directed {
     self.topological_sort() is Err(_)
   } else {
-    let visited : Map[K, Unit] = Map::default()
+    let visited : Map[K, Unit] = Default::default()
     for start in self.vertex_order {
       if !visited.contains(start) {
         let stack : Array[(K, K?)] = [(start, None)]
@@ -133,7 +133,7 @@ pub fn[K : Hash + Eq] Graph::topological_sort(
   if !self.directed {
     return Err("topological sort requires a directed graph")
   }
-  let indegree : Map[K, Int] = Map::default()
+  let indegree : Map[K, Int] = Default::default()
   for vertex in self.vertex_order {
     indegree.set(vertex, 0)
   }

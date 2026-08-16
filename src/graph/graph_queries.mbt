@@ -63,7 +63,7 @@ pub fn[K : Hash + Eq] Graph::connected_components(
   self : Graph[K],
 ) -> Array[Array[K]] {
   let result : Array[Array[K]] = []
-  let visited : Map[K, Unit] = Map::default()
+  let visited : Map[K, Unit] = Default::default()
   for start in self.vertex_order {
     if !visited.contains(start) {
       let component : Array[K] = []
