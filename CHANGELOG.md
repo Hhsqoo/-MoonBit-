@@ -11,7 +11,7 @@
 - Expanded runnable examples and acceptance documentation.
 - Clarified that CI validates wasm, wasm-gc, js, and native; LLVM remains experimental.
 - Hardened Mooncakes credential cleanup in the publish workflow.
-- Updated executable package manifests and default construction APIs for MoonBit 0.10.7 compatibility while retaining the pinned 0.10.3 CI baseline.
+- Updated executable package manifests and default construction APIs for MoonBit 0.10.7 compatibility, and aligned CI with the same current toolchain.
 
 ## [0.3.0] - 2026-08-08
 

@@ -8,7 +8,7 @@
 ## 项目状态
 
 - 当前模块版本：`0.4.0`
-- 兼容工具链：MoonBit `0.10.3+16975d007`（CI 基线）及当前 `0.10.7`；CI 仍固定在比赛要求的 0.10.3
+- 验证工具链：MoonBit `0.10.7+bc794d341`（CI 与本地统一）
 - CI 验证后端：`wasm`、`wasm-gc`、`js`、`native`；LLVM 是实验性后端，不包含在 `--target all` 中
 - 当前测试规模：105 个测试用例，覆盖集合、图遍历、连通性、空集合、重复插入、边界索引、淘汰顺序、堆耗尽、AVL 删除和双端队列扩容等场景
 - 开源协议：Apache-2.0
@@ -92,7 +92,7 @@ moon info
 git diff --exit-code
 ```
 
-`moon fmt --deny-warn` 和 `moon info --deny-warn` 不是当前 CLI 的有效参数：格式检查使用 `moon fmt --check` 或 `moon check --fmt --deny-warn`；接口检查使用 `moon info` 后检查生成的 `pkg.generated.mbti` 是否产生 diff。项目已兼容 0.10.7 的 `pkgtype(kind: "executable")` 清单语法和 `Default::default()` API；CI 对 0.10.3 基线执行上述步骤。
+`moon fmt --deny-warn` 和 `moon info --deny-warn` 不是当前 CLI 的有效参数：格式检查使用 `moon fmt --check` 或 `moon check --fmt --deny-warn`；接口检查使用 `moon info` 后检查生成的 `pkg.generated.mbti` 是否产生 diff。项目使用 0.10.7 的 `pkgtype(kind: "executable")` 清单语法和 `Default::default()` API；CI 与本地执行同一版本验证。
 
 Windows 原生目标需要 C 编译器。CI 使用 MSYS2 UCRT64 + MinGW GCC；本地可以将 `C:\msys64\ucrt64\bin` 加入 `PATH` 后执行 `--target native` 或 `--target all`。
 
